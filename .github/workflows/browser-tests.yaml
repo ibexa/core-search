@@ -7,10 +7,12 @@ on:
     pull_request: ~
 
 jobs:
-    browser-tests:
-        name: "Browser tests"
-        uses: ibexa/gh-workflows/.github/workflows/browser-tests.yml@main
-        with:
-            project-edition: 'oss'
-            test-suite:  '--profile=browser --suite=core-search --config=vendor/ibexa/core-search/behat_suites.php'
+    core-search:
+        name: "Browser tests (Cohesivo)"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
         secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            test-suite: '--profile=browser --suite=core-search --config=vendor/ibexa/core-search/behat_suites.php'
